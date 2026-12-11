@@ -14,7 +14,7 @@
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="#home">for you, with love ♡</a><nav><a href="#celebrate">celebrate</a><a href="#moments">little things</a><a href="#wish">make a wish</a></nav></header>
-<audio id="background-music" preload="auto" loop><source src="assets/main.mp3" type="audio/mpeg"></audio><button class="music-toggle" id="music-toggle" type="button" aria-label="Pause background music">♫ Pause music</button>
+<audio id="background-music" autoplay preload="auto" loop><source src="assets/main.mp3" type="audio/mpeg"></audio><button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music">♫ Tap to play</button>
 <main>
 <section class="hero" id="home"><div class="hero-content"><span class="eyebrow">a little page, just for you</span><h1>Happy Birthday,<br><em>beautiful.</em></h1><p>Today is all about celebrating you: your smile, your magic, and every little thing that makes you one of a kind.</p><a class="pill" href="#celebrate">Let’s celebrate <span>↓</span></a></div><div class="scroll-note">scroll for your surprise</div></section>
 <section class="celebration" id="celebrate"><div class="section-head"><span class="eyebrow">chapter one · your day</span><h2>Here’s to your<br>kind of magic.</h2><p>More laughter, more late-night talks, more reasons to smile. The world is a little lovelier with you in it.</p></div><div class="moments"><div class="moment"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85" alt="Colorful birthday balloons"><span>all the joy</span></div><div class="moment"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="A beautiful celebration cake"><span>all the sweetness</span></div><div class="moment"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="A room full of celebration lights"><span>all for you</span></div></div></section>
@@ -26,11 +26,12 @@
 </main>
 <script>
 const music=document.getElementById('background-music'),musicButton=document.getElementById('music-toggle');let userPaused=false;
-function updateMusicButton(){const playing=!music.paused;musicButton.textContent=playing?'♫ Pause music':'♫ Play music';musicButton.setAttribute('aria-label',playing?'Pause background music':'Play background music');}
-function startMusic(){music.play().catch(()=>{});}
+function updateMusicButton(){const playing=!music.paused;musicButton.textContent=playing?'♫ Pause music':'♫ Tap to play';musicButton.setAttribute('aria-label',playing?'Pause background music':'Play background music');}
+function startMusic(){music.play().catch(updateMusicButton);}
 music.addEventListener('canplay',()=>{if(!userPaused)startMusic();},{once:true});
-document.addEventListener('pointerdown',()=>{if(music.paused&&!userPaused)startMusic();},{once:true});
-document.addEventListener('keydown',()=>{if(music.paused&&!userPaused)startMusic();},{once:true});
+startMusic();
+document.addEventListener('pointerdown',event=>{if(event.target!==musicButton&&!userPaused&&music.paused)startMusic();},{once:true});
+document.addEventListener('keydown',()=>{if(!userPaused&&music.paused)startMusic();},{once:true});
 music.addEventListener('play',updateMusicButton);music.addEventListener('pause',updateMusicButton);
 musicButton.addEventListener('click',()=>{if(music.paused){userPaused=false;startMusic();}else{userPaused=true;music.pause();}});
 const cake=document.getElementById('cake'),message=document.getElementById('wish-message');let wished=false;function makeWish(){if(wished)return;wished=true;cake.classList.add('blown');message.textContent='Your wish is on its way ✨';for(let i=0;i<45;i++){const petal=document.createElement('i');petal.className='confetti';petal.textContent=['✿','♥','✧','✦'][Math.floor(Math.random()*4)];petal.style.left=Math.random()*100+'vw';petal.style.color=['#d76c78','#f0af8a','#b98da7','#e8c86e'][Math.floor(Math.random()*4)];petal.style.fontSize=(12+Math.random()*19)+'px';petal.style.animationDuration=(3+Math.random()*4)+'s';petal.style.animationDelay=Math.random()*1.4+'s';document.body.appendChild(petal);setTimeout(()=>petal.remove(),8500);}}document.getElementById('wish-button').addEventListener('click',makeWish);document.getElementById('flame').addEventListener('click',makeWish);
